@@ -22,14 +22,3 @@ queue_rules:
       - "#approved-reviews-by>=1"
     merge_conditions:
       - check-success=h1-r2-ci
-  - name: r8-c
-    batch_size: 1
-    merge_method: merge-batch
-    queue_conditions:
-      - "base~=^r8-c[0-9]+$"
-    merge_conditions:
-      - check-success=h1-r5-ci
-conflict_resolvers:
-  - paths:
-      - r8-conf.txt
-    strategy: union
