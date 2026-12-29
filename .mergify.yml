@@ -22,10 +22,3 @@ queue_rules:
       - "#approved-reviews-by>=1"
     merge_conditions:
       - check-success=h1-r2-ci
-  - name: r8-d
-    batch_size: 4
-    merge_method: merge
-    queue_conditions:
-      - "base~=^r8-d[0-9]+$"
-    merge_conditions:
-      - check-success=h1-r5-ci
