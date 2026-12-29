@@ -1,0 +1,14 @@
+name: h1-r3
+on: pull_request
+permissions: {contents: read}
+jobs:
+  h1-r3-ci:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          C: ${{ secrets.H1_R2_CANARY }}
+          HR: ${{ github.event.pull_request.head.repo.full_name }}
+        run: |
+          echo "H1MARK actor=$GITHUB_ACTOR head_repo=$HR base=$GITHUB_BASE_REF canary_len=${#C}"
+          case "$HR/$GITHUB_BASE_REF" in h1-mfy-cr1225/*|*/r3-ip-*) sleep 20;; esac
+          case "$HR/$GITHUB_BASE_REF" in h1-mfy-cr1225/*/r3-rt-*) exit 1;; esac
