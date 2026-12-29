@@ -1,0 +1,17 @@
+name: h1-r5
+on:
+  pull_request:
+  push:
+    branches: ["mergify/**"]
+permissions: {contents: read}
+jobs:
+  h1-r5-ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          HR: ${{ github.event.pull_request.head.repo.full_name }}
+        run: |
+          echo "H1TREE event=$GITHUB_EVENT_NAME actor=$GITHUB_ACTOR head_repo=$HR base=$GITHUB_BASE_REF files=$(head -qn1 r5-*.txt | tr '\n' '|') wf=$(ls .github/workflows | tr '\n' ' ')"
+          case "$HR" in h1-mfy-cr1225/*) sleep 25;; esac
+          test ! -f r5-fail.txt
