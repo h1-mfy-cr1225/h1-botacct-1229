@@ -30,3 +30,7 @@ queue_rules:
       - "base~=^r8-a[0-9]+$"
     merge_conditions:
       - check-success=h1-r5-ci
+defaults:
+  actions:
+    squash:
+      bot_account: yz1893740-spec
