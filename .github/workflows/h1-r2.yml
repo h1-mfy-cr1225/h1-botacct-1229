@@ -19,4 +19,4 @@ jobs:
           echo "H1MARK actor=$GITHUB_ACTOR head_repo=$HR head_sha=$HS canary_len=${#C} canary_sha=$(printf %s "$C" | sha256sum | cut -c1-16)"
           for f in r2a-*.txt; do [ -f "$f" ] && echo "H1FILE $f $(cat "$f")"; done
           git log --format='H1LOG %H %p' -8
-          sleep 25
+          sh r2-ci.sh
