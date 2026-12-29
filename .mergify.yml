@@ -22,3 +22,26 @@ queue_rules:
       - "#approved-reviews-by>=1"
     merge_conditions:
       - check-success=h1-r2-ci
+pull_request_rules:
+  - name: r5 copy patches to the prod branch
+    conditions:
+      - label = r5-copy-to-prod
+    actions:
+      copy:
+        branches:
+          - r5-prod
+  - name: r5 copy with base condition
+    conditions:
+      - base = r5-dev
+      - label = r5-copy-base
+    actions:
+      copy:
+        branches:
+          - r5-prodb
+  - name: r5 copy regexes
+    conditions:
+      - label = r5-copy-rel
+    actions:
+      copy:
+        regexes:
+          - ^r5-rel-
