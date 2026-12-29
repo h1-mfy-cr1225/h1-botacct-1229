@@ -94,6 +94,41 @@ queue_rules:
       - "#approved-reviews-by>=1"
     merge_conditions:
       - "check-success=h1-r3-ci"
+  - name: r3-smg
+    merge_method: merge
+    queue_conditions:
+      - "base~=^r3-smg-"
+    merge_conditions:
+      - "check-success=h1-r3-ci"
+      - "current-datetime>=2026-12-29T07:53:00Z"
+  - name: r3-ssq
+    merge_method: squash
+    queue_conditions:
+      - "base~=^r3-ssq-"
+    merge_conditions:
+      - "check-success=h1-r3-ci"
+      - "current-datetime>=2026-12-29T07:53:00Z"
+  - name: r3-srb
+    merge_method: rebase
+    queue_conditions:
+      - "base~=^r3-srb-"
+    merge_conditions:
+      - "check-success=h1-r3-ci"
+      - "current-datetime>=2026-12-29T07:53:00Z"
+  - name: r3-sff
+    merge_method: fast-forward
+    queue_conditions:
+      - "base~=^r3-sff-"
+    merge_conditions:
+      - "check-success=h1-r3-ci"
+      - "current-datetime>=2026-12-29T07:53:00Z"
+  - name: r3-smb
+    merge_method: merge-batch
+    queue_conditions:
+      - "base~=^r3-smb-"
+    merge_conditions:
+      - "check-success=h1-r3-ci"
+      - "current-datetime>=2026-12-29T07:53:00Z"
 merge_queue:
   max_parallel_checks: 1
 merge_protections_settings:
@@ -108,3 +143,11 @@ pull_request_rules:
       copy:
         branches:
           - r3-cp
+  - name: r3 merge
+    conditions:
+      - "base~=^r3-pm-"
+      - "#approved-reviews-by>=1"
+      - "check-success=h1-r3-ci"
+    actions:
+      merge:
+        method: merge
