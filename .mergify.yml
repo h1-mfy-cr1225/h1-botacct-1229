@@ -15,3 +15,10 @@ queue_rules:
       - head~=^m-
     merge_conditions:
       - check-success=h1-gate
+  - name: r2
+    merge_method: merge
+    queue_conditions:
+      - base=r2-prot
+      - "#approved-reviews-by>=1"
+    merge_conditions:
+      - check-success=h1-r2-ci
