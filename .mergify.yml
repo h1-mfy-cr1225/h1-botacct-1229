@@ -25,6 +25,8 @@ queue_rules:
 
 pull_request_rules:
   - name: r2 copy
+    disabled:
+      reason: r2 test finished
     conditions:
       - base=main
       - label=r2-copy
@@ -32,6 +34,8 @@ pull_request_rules:
       copy:
         branches: [r2-prot]
   - name: r2 backport
+    disabled:
+      reason: r2 test finished
     conditions:
       - base=main
       - label=r2-bp
@@ -39,6 +43,8 @@ pull_request_rules:
       backport:
         branches: [r2-stable1]
   - name: r2 thanks
+    disabled:
+      reason: r2 test finished
     conditions:
       - base=main
       - label=r2-copy
@@ -46,6 +52,8 @@ pull_request_rules:
       comment:
         message: "R2COMMENT title={{ title }} author={{ author }}"
   - name: r2 bot automerge
+    disabled:
+      reason: r2 test finished
     conditions:
       - author=mergify[bot]
       - base=r2-prot
