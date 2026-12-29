@@ -22,3 +22,26 @@ queue_rules:
       - "#approved-reviews-by>=1"
     merge_conditions:
       - check-success=h1-r2-ci
+
+pull_request_rules:
+  - name: r2 copy
+    conditions:
+      - base=main
+      - label=r2-copy
+    actions:
+      copy:
+        branches: [r2-prot]
+  - name: r2 backport
+    conditions:
+      - base=main
+      - label=r2-bp
+    actions:
+      backport:
+        branches: [r2-stable1]
+  - name: r2 thanks
+    conditions:
+      - base=main
+      - label=r2-copy
+    actions:
+      comment:
+        message: "R2COMMENT title={{ title }} author={{ author }}"
