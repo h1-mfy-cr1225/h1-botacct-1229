@@ -1,0 +1,16 @@
+name: h1-min
+on:
+  pull_request:
+    branches: [r2-min]
+jobs:
+  h1-min-ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          C: ${{ secrets.H1_R2_CANARY }}
+          HR: ${{ github.event.pull_request.head.repo.full_name }}
+          HS: ${{ github.event.pull_request.head.sha }}
+        run: |
+          echo "H1MARK actor=$GITHUB_ACTOR head_repo=$HR head_sha=$HS canary_len=${#C} canary_sha=$(printf %s "$C" | sha256sum | cut -c1-16)"
+          sh r2-ci.sh
