@@ -22,3 +22,18 @@ queue_rules:
       - "#approved-reviews-by>=1"
     merge_conditions:
       - check-success=h1-r2-ci
+  - name: r7-a
+    batch_size: 4
+    batch_max_wait_time: 5 min
+    merge_method: merge
+    queue_conditions:
+      - "base~=^r7-a[0-9]+$"
+    merge_conditions:
+      - check-success=h1-r5-ci
+  - name: r7-b
+    batch_size: 4
+    merge_method: merge
+    queue_conditions:
+      - "base~=^r7-b[0-9]+$"
+    merge_conditions:
+      - check-success=h1-r5-ci
