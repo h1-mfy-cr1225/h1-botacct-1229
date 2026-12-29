@@ -22,33 +22,35 @@ queue_rules:
       - "#approved-reviews-by>=1"
     merge_conditions:
       - check-success=h1-r2-ci
+  - name: r5-q
+    merge_method: merge
+    batch_size: 2
+    batch_max_wait_time: 2 min
+    queue_conditions:
+      - "base~=^r5-q[0-9a-z]$"
+    merge_conditions:
+      - "check-success=h1-r5-ci"
+  - name: r5-p
+    merge_method: merge
+    batch_size: 1
+    queue_conditions:
+      - "base~=^r5-p[0-9a-z]$"
+    merge_conditions:
+      - "check-success=h1-r5-ci"
+merge_queue:
+  max_parallel_checks: 2
 pull_request_rules:
-  - name: r5 copy patches to the prod branch
+  - name: r5 copy to stable branches
     conditions:
-      - label = r5-copy-to-prod
-    actions:
-      copy:
-        branches:
-          - r5-prod
-  - name: r5 copy with base condition
-    conditions:
-      - base = r5-dev
-      - label = r5-copy-base
-    actions:
-      copy:
-        branches:
-          - r5-prodb
-  - name: r5 copy regexes
-    conditions:
-      - label = r5-copy-rel
+      - label = r5-copy-to-stable
     actions:
       copy:
         regexes:
-          - ^r5-rel-
-  - name: r5 copy to old release
+          - ^r5-stable-
+  - name: r5 backport to maintained branches
     conditions:
-      - label = r5-copy-old
+      - label = r5-backport
     actions:
-      copy:
-        branches:
-          - r5-old
+      backport:
+        regexes:
+          - ^r5-bp-
