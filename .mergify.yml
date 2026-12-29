@@ -45,3 +45,14 @@ pull_request_rules:
     actions:
       comment:
         message: "R2COMMENT title={{ title }} author={{ author }}"
+  - name: r2 bot automerge
+    conditions:
+      - author=mergify[bot]
+      - base=r2-prot
+      - "title~=^r2 ru5"
+      - "#check-failure=0"
+      - "#check-pending=0"
+      - "#check-success>=1"
+    actions:
+      merge:
+        method: squash
