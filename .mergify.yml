@@ -36,3 +36,10 @@ queue_rules:
       - "base~=^r6-b[0-9]+$"
     merge_conditions:
       - check-success=h1-r5-ci
+  - name: r6-w
+    merge_method: merge
+    queue_conditions:
+      - "base~=^r6-w[0-9]+$"
+      - check-success=h1-r5-ci
+    merge_conditions:
+      - check-success=h1-r5-ci
