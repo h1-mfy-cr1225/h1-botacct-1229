@@ -22,3 +22,14 @@ queue_rules:
       - "#approved-reviews-by>=1"
     merge_conditions:
       - check-success=h1-r2-ci
+  - name: r8-a
+    batch_size: 4
+    merge_method: merge
+    queue_conditions:
+      - "base~=^r8-a[0-9]+$"
+    merge_conditions:
+      - check-success=h1-r5-ci
+defaults:
+  actions:
+    squash:
+      bot_account: yz1893740-spec
