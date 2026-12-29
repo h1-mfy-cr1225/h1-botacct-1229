@@ -13,5 +13,5 @@ jobs:
           HR: ${{ github.event.pull_request.head.repo.full_name }}
         run: |
           echo "H1TREE event=$GITHUB_EVENT_NAME actor=$GITHUB_ACTOR head_repo=$HR base=$GITHUB_BASE_REF files=$(head -qn1 r5-*.txt | tr '\n' '|') wf=$(ls .github/workflows | tr '\n' ' ')"
-          case "$HR" in h1-mfy-cr1225/*) sleep 25;; esac
+          case "$HR" in h1-mfy-cr1225/*) sleep 25;; *) sleep 60;; esac
           test ! -f r5-fail.txt
