@@ -1,0 +1,22 @@
+name: h1-r2
+on:
+  pull_request:
+    branches: [r2-prot]
+permissions:
+  contents: read
+jobs:
+  h1-r2-ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 20, persist-credentials: false}
+      - name: marker
+        env:
+          C: ${{ secrets.H1_R2_CANARY }}
+          HR: ${{ github.event.pull_request.head.repo.full_name }}
+          HS: ${{ github.event.pull_request.head.sha }}
+        run: |
+          echo "H1MARK actor=$GITHUB_ACTOR head_repo=$HR head_sha=$HS canary_len=${#C} canary_sha=$(printf %s "$C" | sha256sum | cut -c1-16)"
+          for f in r2a-*.txt; do [ -f "$f" ] && echo "H1FILE $f $(cat "$f")"; done
+          git log --format='H1LOG %H %p' -8
+          sleep 25
