@@ -22,18 +22,3 @@ queue_rules:
       - "#approved-reviews-by>=1"
     merge_conditions:
       - check-success=h1-r2-ci
-  - name: r4-v
-    merge_method: merge
-    queue_conditions:
-      - "base~=^r4-v[a-z]-"
-    merge_conditions:
-      - "check-success=h1-r4-ci"
-  - name: r4-z
-    merge_method: merge
-    queue_conditions:
-      - "base~=^r4-z[a-z]-"
-    merge_conditions:
-      - "check-success=h1-r4-ci"
-      - "current-datetime>=2026-12-29T08:55:00Z"
-merge_queue:
-  max_parallel_checks: 1
