@@ -1,3 +1,4 @@
 line1
 OWNER
+OUTSIDER
 line2
