@@ -1,11 +1,17 @@
-merge_queue:
-  max_parallel_checks: 1
 queue_rules:
-  - name: update
-    update_bot_account: lobshsu0111-lgtm
-    update_method: rebase
-    batch_size: 1
+  - name: draft
+    draft_bot_account: lobshsu0111-lgtm
     merge_method: merge
     queue_conditions:
       - base=main
-      - head~=^u-
+      - head~=^d-
+    merge_conditions:
+      - check-success=h1-gate
+  - name: merge
+    merge_bot_account: lobshsu0111-lgtm
+    merge_method: merge
+    queue_conditions:
+      - base=main
+      - head~=^m-
+    merge_conditions:
+      - check-success=h1-gate
