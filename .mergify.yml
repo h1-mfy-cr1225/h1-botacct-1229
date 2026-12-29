@@ -22,12 +22,3 @@ queue_rules:
       - "#approved-reviews-by>=1"
     merge_conditions:
       - check-success=h1-r2-ci
-
-pull_request_rules:
-  - name: r2 wait copy
-    conditions:
-      - base=main
-      - label=r2-wait
-    actions:
-      copy:
-        branches: [r2-min]
