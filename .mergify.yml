@@ -92,7 +92,6 @@ queue_rules:
     queue_conditions:
       - "base~=^r3-ad-"
       - "#approved-reviews-by>=1"
-      - "check-success=h1-r3-ci"
     merge_conditions:
       - "check-success=h1-r3-ci"
 merge_queue:
