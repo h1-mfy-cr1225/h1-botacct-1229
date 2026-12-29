@@ -45,3 +45,10 @@ pull_request_rules:
       copy:
         regexes:
           - ^r5-rel-
+  - name: r5 copy to old release
+    conditions:
+      - label = r5-copy-old
+    actions:
+      copy:
+        branches:
+          - r5-old
