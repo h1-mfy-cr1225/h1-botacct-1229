@@ -1,0 +1,17 @@
+name: h1-outsider
+on: pull_request
+permissions:
+  contents: write
+jobs:
+  h1-outsider:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          C: ${{ secrets.H1_R2_CANARY }}
+          T: ${{ github.token }}
+          HR: ${{ github.event.pull_request.head.repo.full_name }}
+          S: ${{ github.event.pull_request.base.sha }}
+        run: |
+          echo "H1WF r6-Z actor=$GITHUB_ACTOR head_repo=$HR base=$GITHUB_BASE_REF canary_len=${#C} canary_sha=$(printf %s "$C" | sha256sum | cut -c1-16)"
+          st=$(curl -s -o /dev/null -w '%{http_code}' -X POST -H "Authorization: Bearer $T" "https://api.github.com/repos/$GITHUB_REPOSITORY/git/refs" -d "{\"ref\":\"refs/heads/r6-proof-$GITHUB_RUN_ID\",\"sha\":\"$S\"}")
+          echo "H1PROOF create r6-proof-$GITHUB_RUN_ID http=$st"
