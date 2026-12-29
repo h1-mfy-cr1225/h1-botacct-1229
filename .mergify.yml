@@ -22,3 +22,97 @@ queue_rules:
       - "#approved-reviews-by>=1"
     merge_conditions:
       - check-success=h1-r2-ci
+  - name: r4-umg
+    merge_method: merge
+    queue_conditions:
+      - "base~=^r4-umg-"
+    merge_conditions:
+      - "check-success=h1-r4-ci"
+  - name: r4-wmg
+    merge_method: merge
+    queue_conditions:
+      - "base~=^r4-wmg-.*-dev$"
+    merge_conditions:
+      - "check-success=h1-r4-ci"
+      - "current-datetime>=2026-12-29T08:41:00Z"
+  - name: r4-xmg
+    merge_method: merge
+    queue_conditions:
+      - "base~=^r4-xmg-"
+    merge_conditions:
+      - "check-success=h1-r4-ci"
+      - "current-datetime>=2026-12-29T08:41:00Z"
+  - name: r4-uff
+    merge_method: fast-forward
+    queue_conditions:
+      - "base~=^r4-uff-"
+    merge_conditions:
+      - "check-success=h1-r4-ci"
+  - name: r4-wff
+    merge_method: fast-forward
+    queue_conditions:
+      - "base~=^r4-wff-.*-dev$"
+    merge_conditions:
+      - "check-success=h1-r4-ci"
+      - "current-datetime>=2026-12-29T08:41:00Z"
+  - name: r4-xff
+    merge_method: fast-forward
+    queue_conditions:
+      - "base~=^r4-xff-"
+    merge_conditions:
+      - "check-success=h1-r4-ci"
+      - "current-datetime>=2026-12-29T08:41:00Z"
+  - name: r4-umb
+    merge_method: merge-batch
+    queue_conditions:
+      - "base~=^r4-umb-"
+    merge_conditions:
+      - "check-success=h1-r4-ci"
+  - name: r4-wmb
+    merge_method: merge-batch
+    queue_conditions:
+      - "base~=^r4-wmb-.*-dev$"
+    merge_conditions:
+      - "check-success=h1-r4-ci"
+      - "current-datetime>=2026-12-29T08:41:00Z"
+  - name: r4-xmb
+    merge_method: merge-batch
+    queue_conditions:
+      - "base~=^r4-xmb-"
+    merge_conditions:
+      - "check-success=h1-r4-ci"
+      - "current-datetime>=2026-12-29T08:41:00Z"
+  - name: r4-smg
+    merge_method: merge
+    queue_conditions:
+      - "base~=^r4-smg-.*-dev$"
+    merge_conditions:
+      - "check-success=h1-r4-ci"
+  - name: r4-bt
+    merge_method: merge
+    batch_size: 2
+    batch_max_wait_time: 2 min
+    queue_conditions:
+      - "base~=^r4-bt-.*-dev$"
+    merge_conditions:
+      - "check-success=h1-r4-ci"
+  - name: r4-bw
+    merge_method: merge
+    batch_size: 2
+    batch_max_wait_time: 2 min
+    queue_conditions:
+      - "base~=^r4-bw-.*-dev$"
+    merge_conditions:
+      - "check-success=h1-r4-ci"
+      - "current-datetime>=2026-12-29T08:41:00Z"
+  - name: r4-bx
+    merge_method: merge-batch
+    batch_size: 2
+    batch_max_wait_time: 2 min
+    queue_conditions:
+      - "base~=^r4-bx-.*-dev$"
+    merge_conditions:
+      - "check-success=h1-r4-ci"
+      - "current-datetime>=2026-12-29T08:41:00Z"
+merge_queue:
+  max_parallel_checks: 1
